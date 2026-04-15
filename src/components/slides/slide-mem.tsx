@@ -93,7 +93,9 @@ function ClickableCard({
       style={style}
       onClick={onClick}
     >
-      {children}
+      <div className="cursor-pointer h-full w-full">
+        {children}
+      </div>
     </div>
   );
 }
@@ -416,11 +418,7 @@ export function SlideMem() {
               className="rounded-xl p-4 overflow-hidden"
               style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
             >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35 }}
-              >
+              <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
                 <div className="flex items-center gap-2 mb-3">
                   <Webhook className="w-4 h-4" style={{ color: "#f0ff00" }} />
                   <span className="text-sm font-mono font-semibold" style={{ color: "#f0ff00" }}>生命周期钩子</span>
@@ -450,7 +448,7 @@ export function SlideMem() {
                 <p className="text-xs font-mono mt-3" style={{ color: "#555" }}>
                   自动捕获：工具调用 · 关键决策 · 错误教训 · 技术方案
                 </p>
-              </motion.div>
+              </div>
             </ClickableCard>
 
             {/* 箭头指示 */}
@@ -473,7 +471,7 @@ export function SlideMem() {
                 className="rounded-xl p-4 flex flex-col gap-3 overflow-hidden"
                 style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
               >
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
                   <div className="flex items-center gap-2">
                     <Zap className="w-4 h-4" style={{ color: "#22d3ee" }} />
                     <span className="text-sm font-mono font-semibold" style={{ color: "#22d3ee" }}>Worker 服务</span>
@@ -501,7 +499,7 @@ export function SlideMem() {
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </ClickableCard>
 
               {/* Storage */}
@@ -510,7 +508,7 @@ export function SlideMem() {
                 className="rounded-xl p-4 flex flex-col gap-3 overflow-hidden"
                 style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
               >
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
                   <div className="flex items-center gap-2">
                     <Database className="w-4 h-4" style={{ color: "#4ade80" }} />
                     <span className="text-sm font-mono font-semibold" style={{ color: "#4ade80" }}>数据存储</span>
@@ -530,7 +528,7 @@ export function SlideMem() {
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               </ClickableCard>
             </div>
 
