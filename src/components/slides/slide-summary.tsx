@@ -1,19 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Rocket, BookOpen, GitFork, MessageCircle } from "lucide-react";
-
-const summaryPoints = [
-  { label: "开发效率", value: "40%", color: "#00ff66" },
-  { label: "代码质量", value: "显著提升", color: "#00fff2" },
-  { label: "沟通成本", value: "-50%", color: "#f0ff00" },
-  { label: "学习曲线", value: "大幅降低", color: "#ff00ff" },
-];
+import { Rocket, BookOpen, BarChart3 } from "lucide-react";
 
 const resources = [
   { icon: BookOpen, label: "完整文档", href: "/docs", color: "#00fff2" },
-  { icon: GitFork, label: "GitHub", href: "#", color: "#ff6600" },
-  { icon: MessageCircle, label: "交流群", href: "#", color: "#ff00ff" },
+  { icon: BarChart3, label: "报表平台", href: "http://10.118.136.82:5181", color: "#ff6600" },
 ];
 
 export function SlideSummary() {
@@ -78,39 +70,6 @@ export function SlideSummary() {
         <p className="text-lg text-[#555] mt-2 font-mono">
           <span style={{ color: '#f0ff00' }}>//</span> 让 AI 成为你的开发搭档
         </p>
-      </motion.div>
-
-      {/* Stats grid */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="grid grid-cols-4 gap-4 mb-12 relative z-10"
-      >
-        {summaryPoints.map((point, i) => (
-          <motion.div
-            key={point.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 + i * 0.1 }}
-            className="text-center p-5 rounded-xl"
-            style={{
-              background: '#111111',
-              border: `1px solid ${point.color}30`
-            }}
-          >
-            <div
-              className="text-3xl font-bold font-mono mb-1"
-              style={{
-                color: point.color,
-                textShadow: `0 0 20px ${point.color}50`
-              }}
-            >
-              {point.value}
-            </div>
-            <div className="text-sm font-mono text-[#666]">{point.label}</div>
-          </motion.div>
-        ))}
       </motion.div>
 
       {/* Resource links */}

@@ -90,7 +90,7 @@ function ClickableCard({
   return (
     <div
       className={`cursor-pointer transition-all duration-200 hover:brightness-110 ${className || ""}`}
-      style={style}
+      style={{ cursor: "pointer", ...style }}
       onClick={onClick}
     >
       <div className="cursor-pointer h-full w-full">

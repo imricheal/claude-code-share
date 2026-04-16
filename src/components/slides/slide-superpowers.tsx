@@ -12,6 +12,7 @@ const TYPEWRITER_CONFIGS = [
   {
     phase1: {
       speed: 25,
+      isHtml: false,
       text: "$ 我想做一个托拉拽的报表系统，现在开始跟我来一段头脑风暴，细化下需求，并将需求生成md文档",
     },
     phase2: {
@@ -37,12 +38,14 @@ const TYPEWRITER_CONFIGS = [
 - 是否已有现成项目框架？
 ---
 你目前脑海中有没有初步的原型或参考产品？（比如帆软、PowerBI、或者某个你喜欢的拖拽类产品）`,
+      isHtml: false,
     },
   },
   // ── 1: Make-plan（青色 #00fff2）─────────────────────────────────
   {
     phase1: {
       speed: 25,
+      isHtml: false,
       text: "$ 先制定计划，拆分任务，然后做个简单的demo吧",
     },
     phase2: {
@@ -61,6 +64,7 @@ $ ai --workflow --make-plan --split-task
    └─ 开发数据绑定配置
 3. □ 实现单元格表格画布
 4. □ 实现数据预览与导出`,
+      isHtml: false,
     },
   },
   // ── 2: TDD（绿色 #00ff66）───────────────────────────────────────
@@ -111,6 +115,7 @@ export function checkDragBoundary(dragPos, compSize, canvasSize) {
 
 // 【回归测试结果】✅ 原有4个用例全量通过，新增异常入参用例全部通过
 // 🎉 TDD全流程闭环完成，功能交付无回归风险`,
+      isHtml: false,
     },
   },
 ];
