@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Brain, BookOpen, Settings } from "lucide-react";
+import { Brain, BookOpen } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "演示", icon: Brain },
-  { href: "/loading", label: "加载机制", icon: Settings },
   { href: "/docs", label: "文档", icon: BookOpen },
 ];
 
