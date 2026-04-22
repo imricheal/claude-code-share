@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   SlideIntro,
+  SlideLoading,
   SlideSuperpowers,
   SlideMakePlan,
   SlideDocumentation,
@@ -16,6 +17,7 @@ import {
 
 const slides = [
   { component: SlideIntro, title: "开场" },
+  { component: SlideLoading, title: "加载机制" },
   { component: SlideSuperpowers, title: "Superpowers" },
   { component: SlideMem, title: "Mem 记忆" },
   { component: SlideMakePlan, title: "Make-plan" },
