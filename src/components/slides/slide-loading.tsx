@@ -196,6 +196,106 @@ export function SlideLoading() {
                 </div>
               </div>
             )}
+
+            {modal.type === "agents" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#22d3ee", fontWeight: "bold" }}>Agents 子代理</span> 在独立上下文中运行，专精特定任务
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "独立上下文", color: "#22d3ee", desc: "每个子代理拥有独立的上下文，避免互相干扰" },
+                    { name: "专注任务", color: "#f0ff00", desc: "专门处理特定领域问题，如调试、代码审查、文档生成" },
+                    { name: "并行执行", color: "#4ade80", desc: "多个子代理可以并行工作，提升效率" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Users className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {modal.type === "skills" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#ff6b6b", fontWeight: "bold" }}>Skills 技能模版</span> 封装好的工作流程，一键调用
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "开箱即用", color: "#ff6b6b", desc: "预置多种技能：TDD、调试、代码审查、架构设计等" },
+                    { name: "可扩展", color: "#22d3ee", desc: "支持自定义技能，编写自己的 Skill 模版" },
+                    { name: "上下文感知", color: "#4ade80", desc: "根据当前代码库和项目结构智能推荐合适的技能" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Sparkles className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {modal.type === "commands" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#f0ff00", fontWeight: "bold" }}>Commands 斜杠命令</span> 快速触发特定操作，提升效率
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "快捷触发", color: "#f0ff00", desc: "输入 / 即可快速调用常用命令" },
+                    { name: "自定义命令", color: "#22d3ee", desc: "在 CLAUDE.md 中定义自己的斜杠命令" },
+                    { name: "参数支持", color: "#4ade80", desc: "支持带参数的命令，如 /test 单测文件路径" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Terminal className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {modal.type === "mcp" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#c084fc", fontWeight: "bold" }}>MCP 外部工具服务</span> 连接外部工具和服务，扩展 AI 能力
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "工具扩展", color: "#c084fc", desc: "通过 MCP 协议连接文件系统、Git、数据库等工具" },
+                    { name: "服务集成", color: "#22d3ee", desc: "对接外部 API 和服务，如 GitHub、Slack、Jira" },
+                    { name: "安全可控", color: "#4ade80", desc: "每个 MCP 工具都需要显式授权，安全可控" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Plug className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </ModalCard>
         )}
       </AnimatePresence>
@@ -358,39 +458,81 @@ export function SlideLoading() {
 
             {/* 卡片列表 */}
             <div className="space-y-4 flex-1">
-              {[
-                { icon: Users, name: "Agents", desc: "子代理（独立上下文）" },
-                { icon: Sparkles, name: "Skills", desc: "技能模版·工作流" },
-                { icon: Terminal, name: "Commands", desc: "斜杠命令" },
-                { icon: Plug, name: "MCP", desc: "外部工具服务" },
-              ].map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.45 + i * 0.1 }}
-                    className="flex items-center gap-4 p-5 rounded-xl"
-                    style={{
-                      background: "#0d0d0d",
-                      border: "1px solid #1e1e1e"
-                    }}
-                  >
+              {/* Agents */}
+              <ClickableCard
+                onClick={() => setModal({ type: "agents", title: "Agents 子代理", accentColor: "#22d3ee" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
                     <div className="p-3 rounded-lg" style={{ background: "#22d3ee18" }}>
-                      <Icon className="w-6 h-6" style={{ color: "#22d3ee" }} />
+                      <Users className="w-6 h-6" style={{ color: "#22d3ee" }} />
                     </div>
                     <div>
-                      <div className="font-mono text-lg font-semibold" style={{ color: "#22d3ee" }}>
-                        {item.name}
-                      </div>
-                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>
-                        {item.desc}
-                      </div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#22d3ee" }}>Agents</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>子代理（独立上下文）</div>
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </div>
+                </div>
+              </ClickableCard>
+
+              {/* Skills */}
+              <ClickableCard
+                onClick={() => setModal({ type: "skills", title: "Skills 技能模版", accentColor: "#ff6b6b" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#ff6b6b18" }}>
+                      <Sparkles className="w-6 h-6" style={{ color: "#ff6b6b" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#ff6b6b" }}>Skills</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>技能模版·工作流</div>
+                    </div>
+                  </div>
+                </div>
+              </ClickableCard>
+
+              {/* Commands */}
+              <ClickableCard
+                onClick={() => setModal({ type: "commands", title: "Commands 斜杠命令", accentColor: "#f0ff00" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#f0ff0018" }}>
+                      <Terminal className="w-6 h-6" style={{ color: "#f0ff00" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#f0ff00" }}>Commands</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>斜杠命令</div>
+                    </div>
+                  </div>
+                </div>
+              </ClickableCard>
+
+              {/* MCP */}
+              <ClickableCard
+                onClick={() => setModal({ type: "mcp", title: "MCP 外部工具服务", accentColor: "#c084fc" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#c084fc18" }}>
+                      <Plug className="w-6 h-6" style={{ color: "#c084fc" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#c084fc" }}>MCP</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>外部工具服务</div>
+                    </div>
+                  </div>
+                </div>
+              </ClickableCard>
             </div>
           </motion.div>
         </div>
