@@ -2,7 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="da08e398-aa14-44bb-b6bd-561a5b355f14" name="更改" comment="点击">
-      <change beforePath="$PROJECT_DIR$/CLAUDE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CLAUDE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/loading/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ui/slide-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ui/slide-navigator.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
