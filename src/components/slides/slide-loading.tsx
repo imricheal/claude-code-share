@@ -33,7 +33,7 @@ function ModalCard({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative w-full max-w-2xl max-h-[80vh] rounded-2xl overflow-hidden flex flex-col"
+        className="relative w-full max-w-3xl max-h-[80vh] rounded-2xl overflow-hidden flex flex-col"
         style={{
           background: "#0d0d0d",
           border: `2px solid ${accentColor}50`,
@@ -100,131 +100,9 @@ function ClickableCard({
   );
 }
 
-const requiredItems = [
-  {
-    icon: Settings,
-    name: "setting.json",
-    desc: "权限·钩子配置",
-    modalType: "settings",
-    accentColor: "#f0ff00"
-  },
-  {
-    icon: FileText,
-    name: "claude.md",
-    desc: "你是谁·项目说明",
-    modalType: "claude",
-    accentColor: "#ff6b6b"
-  },
-  {
-    icon: Shield,
-    name: "rules/*.md",
-    desc: "行为规矩·硬性准则",
-    modalType: "rules",
-    accentColor: "#4ade80"
-  },
-  {
-    icon: Brain,
-    name: "memory.md",
-    desc: "记忆索引",
-    modalType: null,
-    accentColor: "#c084fc"
-  },
-];
-
-const optionalItems = [
-  { icon: Users, name: "Agents", desc: "子代理（独立上下文）" },
-  { icon: Sparkles, name: "Skills", desc: "技能模版·工作流" },
-  { icon: Terminal, name: "Commands", desc: "斜杠命令" },
-  { icon: Plug, name: "MCP", desc: "外部工具服务" },
-];
-
-const modalContent: Record<string, { title: string; accentColor: string; content: React.ReactNode }> = {
-  settings: {
-    title: "setting.json 能做什么",
-    accentColor: "#f0ff00",
-    content: (
-      <div className="space-y-6">
-        <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
-          <span style={{ color: "#f0ff00", fontWeight: "bold" }}>权限·工具·钩子</span> 配置，控制 Claude Code 的行为边界
-        </p>
-        <div className="space-y-4">
-          {[
-            { name: "禁用危险操作", color: "#ff6b6b", desc: "禁用 rm -rf 等危险操作，防止误删重要文件" },
-            { name: "自动化钩子", color: "#22d3ee", desc: "配置当 X 发生时，自动执行 Y 的自动化规则" },
-            { name: "权限模式", color: "#4ade80", desc: "配置权限模式，控制工具调用和文件修改的权限级别" },
-          ].map((item) => (
-            <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
-                <Settings className="w-5 h-5" style={{ color: item.color }} />
-              </div>
-              <div>
-                <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
-                <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  claude: {
-    title: "claude.md 该做什么",
-    accentColor: "#ff6b6b",
-    content: (
-      <div className="space-y-6">
-        <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
-          <span style={{ color: "#ff6b6b", fontWeight: "bold" }}>任务·背景·偏好</span> 定义，让 AI 了解项目上下文
-        </p>
-        <div className="space-y-4">
-          {[
-            { name: "技术栈定义", color: "#ff6b6b", desc: "设定好技术栈：Python + Vue，明确项目使用的编程语言和框架" },
-            { name: "允许的操作", color: "#22d3ee", desc: "定义允许的操作范围，哪些可以做，哪些不能做" },
-            { name: "编码规范", color: "#4ade80", desc: "制定编码规范：命名约定、代码风格、最佳实践要求" },
-          ].map((item) => (
-            <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
-                <FileText className="w-5 h-5" style={{ color: item.color }} />
-              </div>
-              <div>
-                <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
-                <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  rules: {
-    title: "rules/*.md 怎么做",
-    accentColor: "#4ade80",
-    content: (
-      <div className="space-y-6">
-        <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
-          <span style={{ color: "#4ade80", fontWeight: "bold" }}>规矩·准则·规范</span> 强制执行，确保代码质量底线
-        </p>
-        <div className="space-y-4">
-          {[
-            { name: "测试覆盖率", color: "#ff6b6b", desc: "测试覆盖率必须 > 80%，保障代码质量" },
-            { name: "安全红线", color: "#f0ff00", desc: "禁止硬编码任何秘钥，确保安全性" },
-            { name: "最小改动原则", color: "#22d3ee", desc: "最小改动面，不乱优化，保持代码稳定性" },
-          ].map((item) => (
-            <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
-                <Shield className="w-5 h-5" style={{ color: item.color }} />
-              </div>
-              <div>
-                <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
-                <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-};
-
+/* ============================================================
+   主组件
+   ============================================================ */
 export function SlideLoading() {
   const [modal, setModal] = useState<{
     type: string;
@@ -244,7 +122,80 @@ export function SlideLoading() {
             accentColor={modal.accentColor}
             onClose={closeModal}
           >
-            {modalContent[modal.type]?.content}
+            {modal.type === "settings" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#f0ff00", fontWeight: "bold" }}>权限·工具·钩子</span> 配置，控制 Claude Code 的行为边界
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "禁用危险操作", color: "#ff6b6b", desc: "禁用 rm -rf 等危险操作，防止误删重要文件" },
+                    { name: "自动化钩子", color: "#22d3ee", desc: "配置当 X 发生时，自动执行 Y 的自动化规则" },
+                    { name: "权限模式", color: "#4ade80", desc: "配置权限模式，控制工具调用和文件修改的权限级别" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Settings className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {modal.type === "claude" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#ff6b6b", fontWeight: "bold" }}>任务·背景·偏好</span> 定义，让 AI 了解项目上下文
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "技术栈定义", color: "#ff6b6b", desc: "设定好技术栈：Python + Vue，明确项目使用的编程语言和框架" },
+                    { name: "允许的操作", color: "#22d3ee", desc: "定义允许的操作范围，哪些可以做，哪些不能做" },
+                    { name: "编码规范", color: "#4ade80", desc: "制定编码规范：命名约定、代码风格，最佳实践要求" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <FileText className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {modal.type === "rules" && (
+              <div className="space-y-6">
+                <p className="text-base font-mono leading-relaxed" style={{ color: "#888" }}>
+                  <span style={{ color: "#4ade80", fontWeight: "bold" }}>规矩·准则·规范</span> 强制执行，确保代码质量底线
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { name: "测试覆盖率", color: "#ff6b6b", desc: "测试覆盖率必须 > 80%，保障代码质量" },
+                    { name: "安全红线", color: "#f0ff00", desc: "禁止硬编码任何秘钥，确保安全性" },
+                    { name: "最小改动原则", color: "#22d3ee", desc: "最小改动面，不乱优化，保持代码稳定性" },
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-start gap-4 p-4 rounded-xl" style={{ background: "#111", border: `1px solid ${item.color}30` }}>
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, border: `1px solid ${item.color}40` }}>
+                        <Shield className="w-5 h-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <div className="text-base font-mono font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                        <div className="text-sm font-mono leading-relaxed" style={{ color: "#888" }}>{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </ModalCard>
         )}
       </AnimatePresence>
@@ -260,7 +211,7 @@ export function SlideLoading() {
         />
 
         {/* 装饰 */}
-        <div className="absolute top-6 right-10 font-mono text-[#222] text-7xl font-bold opacity-10 select-none">{ }</div>
+        <div className="absolute top-6 right-10 font-mono text-[#222] text-7xl font-bold opacity-10 select-none"></div>
 
         {/* ===== Header ===== */}
         <motion.div
@@ -311,45 +262,73 @@ export function SlideLoading() {
 
             {/* 卡片列表 */}
             <div className="space-y-4 flex-1">
-              {requiredItems.map((item, i) => {
-                const Icon = item.icon;
-                const isClickable = item.modalType !== null;
+              {/* setting.json */}
+              <ClickableCard
+                onClick={() => setModal({ type: "settings", title: "setting.json 能做什么", accentColor: "#f0ff00" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-lg" style={{ background: "#f0ff0018" }}>
+                    <Settings className="w-6 h-6" style={{ color: "#f0ff00" }} />
+                  </div>
+                  <div>
+                    <div className="font-mono text-lg font-semibold" style={{ color: "#f0ff00" }}>setting.json</div>
+                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>权限·钩子配置</div>
+                  </div>
+                </div>
+              </ClickableCard>
 
-                return (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + i * 0.1 }}
-                    className={`flex items-center gap-4 p-5 rounded-xl ${isClickable ? 'cursor-pointer hover:brightness-110' : ''}`}
-                    style={{
-                      background: "#0d0d0d",
-                      border: "1px solid #1e1e1e"
-                    }}
-                    onClick={isClickable ? () => {
-                      const m = modalContent[item.modalType!];
-                      setModal({ type: item.modalType!, title: m.title, accentColor: m.accentColor });
-                    } : undefined}
-                    whileHover={isClickable ? { scale: 1.02 } : {}}
-                    whileTap={isClickable ? { scale: 0.98 } : []}
-                  >
-                    <div
-                      className="p-3 rounded-lg"
-                      style={{ background: `${item.accentColor}18` }}
-                    >
-                      <Icon className="w-6 h-6" style={{ color: item.accentColor }} />
-                    </div>
-                    <div>
-                      <div className="font-mono text-lg font-semibold" style={{ color: item.accentColor }}>
-                        {item.name}
-                      </div>
-                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>
-                        {item.desc}
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+              {/* claude.md */}
+              <ClickableCard
+                onClick={() => setModal({ type: "claude", title: "claude.md 该做什么", accentColor: "#ff6b6b" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-lg" style={{ background: "#ff6b6b18" }}>
+                    <FileText className="w-6 h-6" style={{ color: "#ff6b6b" }} />
+                  </div>
+                  <div>
+                    <div className="font-mono text-lg font-semibold" style={{ color: "#ff6b6b" }}>claude.md</div>
+                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>你是谁·项目说明</div>
+                  </div>
+                </div>
+              </ClickableCard>
+
+              {/* rules/*.md */}
+              <ClickableCard
+                onClick={() => setModal({ type: "rules", title: "rules/*.md 怎么做", accentColor: "#4ade80" })}
+                className="rounded-xl p-5 overflow-hidden"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-lg" style={{ background: "#4ade8018" }}>
+                    <Shield className="w-6 h-6" style={{ color: "#4ade80" }} />
+                  </div>
+                  <div>
+                    <div className="font-mono text-lg font-semibold" style={{ color: "#4ade80" }}>rules/*.md</div>
+                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>行为规矩·硬性准则</div>
+                  </div>
+                </div>
+              </ClickableCard>
+
+              {/* memory.md */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                className="flex items-center gap-4 p-5 rounded-xl"
+                style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
+              >
+                <div className="p-3 rounded-lg" style={{ background: "#c084fc18" }}>
+                  <Brain className="w-6 h-6" style={{ color: "#c084fc" }} />
+                </div>
+                <div>
+                  <div className="font-mono text-lg font-semibold" style={{ color: "#c084fc" }}>memory.md</div>
+                  <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>记忆索引</div>
+                </div>
+              </motion.div>
             </div>
           </motion.div>
 
@@ -373,7 +352,12 @@ export function SlideLoading() {
 
             {/* 卡片列表 */}
             <div className="space-y-4 flex-1">
-              {optionalItems.map((item, i) => {
+              {[
+                { icon: Users, name: "Agents", desc: "子代理（独立上下文）" },
+                { icon: Sparkles, name: "Skills", desc: "技能模版·工作流" },
+                { icon: Terminal, name: "Commands", desc: "斜杠命令" },
+                { icon: Plug, name: "MCP", desc: "外部工具服务" },
+              ].map((item, i) => {
                 const Icon = item.icon;
                 return (
                   <motion.div
@@ -387,10 +371,7 @@ export function SlideLoading() {
                       border: "1px solid #1e1e1e"
                     }}
                   >
-                    <div
-                      className="p-3 rounded-lg"
-                      style={{ background: "#22d3ee18" }}
-                    >
+                    <div className="p-3 rounded-lg" style={{ background: "#22d3ee18" }}>
                       <Icon className="w-6 h-6" style={{ color: "#22d3ee" }} />
                     </div>
                     <div>
