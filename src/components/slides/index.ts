@@ -1,4 +1,5 @@
 export { SlideIntro } from "./slide-intro";
+export { SlideLoading } from "./slide-loading";
 export { SlideSuperpowers } from "./slide-superpowers";
 export { SlideMakePlan } from "./slide-make-plan";
 export { SlideDocumentation } from "./slide-documentation";
