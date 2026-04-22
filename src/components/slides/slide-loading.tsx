@@ -268,13 +268,15 @@ export function SlideLoading() {
                 className="rounded-xl p-5 overflow-hidden"
                 style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
               >
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg" style={{ background: "#f0ff0018" }}>
-                    <Settings className="w-6 h-6" style={{ color: "#f0ff00" }} />
-                  </div>
-                  <div>
-                    <div className="font-mono text-lg font-semibold" style={{ color: "#f0ff00" }}>setting.json</div>
-                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>权限·钩子配置</div>
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#f0ff0018" }}>
+                      <Settings className="w-6 h-6" style={{ color: "#f0ff00" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#f0ff00" }}>setting.json</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>权限·钩子配置</div>
+                    </div>
                   </div>
                 </div>
               </ClickableCard>
@@ -285,13 +287,15 @@ export function SlideLoading() {
                 className="rounded-xl p-5 overflow-hidden"
                 style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
               >
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg" style={{ background: "#ff6b6b18" }}>
-                    <FileText className="w-6 h-6" style={{ color: "#ff6b6b" }} />
-                  </div>
-                  <div>
-                    <div className="font-mono text-lg font-semibold" style={{ color: "#ff6b6b" }}>claude.md</div>
-                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>你是谁·项目说明</div>
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#ff6b6b18" }}>
+                      <FileText className="w-6 h-6" style={{ color: "#ff6b6b" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#ff6b6b" }}>claude.md</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>你是谁·项目说明</div>
+                    </div>
                   </div>
                 </div>
               </ClickableCard>
@@ -302,13 +306,15 @@ export function SlideLoading() {
                 className="rounded-xl p-5 overflow-hidden"
                 style={{ background: "#0d0d0d", border: "1px solid #1e1e1e" }}
               >
-                <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-lg" style={{ background: "#4ade8018" }}>
-                    <Shield className="w-6 h-6" style={{ color: "#4ade80" }} />
-                  </div>
-                  <div>
-                    <div className="font-mono text-lg font-semibold" style={{ color: "#4ade80" }}>rules/*.md</div>
-                    <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>行为规矩·硬性准则</div>
+                <div style={{ opacity: 1, transform: "translateY(0)" }} className="cursor-pointer">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 rounded-lg" style={{ background: "#4ade8018" }}>
+                      <Shield className="w-6 h-6" style={{ color: "#4ade80" }} />
+                    </div>
+                    <div>
+                      <div className="font-mono text-lg font-semibold" style={{ color: "#4ade80" }}>rules/*.md</div>
+                      <div className="text-sm font-mono mt-1" style={{ color: "#666" }}>行为规矩·硬性准则</div>
+                    </div>
                   </div>
                 </div>
               </ClickableCard>
