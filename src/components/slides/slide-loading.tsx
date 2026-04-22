@@ -315,17 +315,23 @@ export function SlideLoading() {
                 const Icon = item.icon;
                 const isClickable = item.modalType !== null;
 
-                const card = (
+                return (
                   <motion.div
                     key={item.name}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + i * 0.1 }}
-                    className="flex items-center gap-4 p-5 rounded-xl"
+                    className={`flex items-center gap-4 p-5 rounded-xl ${isClickable ? 'cursor-pointer hover:brightness-110' : ''}`}
                     style={{
                       background: "#0d0d0d",
                       border: "1px solid #1e1e1e"
                     }}
+                    onClick={isClickable ? () => {
+                      const m = modalContent[item.modalType!];
+                      setModal({ type: item.modalType!, title: m.title, accentColor: m.accentColor });
+                    } : undefined}
+                    whileHover={isClickable ? { scale: 1.02 } : {}}
+                    whileTap={isClickable ? { scale: 0.98 } : []}
                   >
                     <div
                       className="p-3 rounded-lg"
@@ -343,20 +349,6 @@ export function SlideLoading() {
                     </div>
                   </motion.div>
                 );
-
-                if (isClickable) {
-                  const m = modalContent[item.modalType!];
-                  return (
-                    <ClickableCard
-                      key={item.name}
-                      onClick={() => setModal({ type: item.modalType!, title: m.title, accentColor: m.accentColor })}
-                    >
-                      {card}
-                    </ClickableCard>
-                  );
-                }
-
-                return card;
               })}
             </div>
           </motion.div>
