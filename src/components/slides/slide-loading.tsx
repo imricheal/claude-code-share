@@ -74,7 +74,7 @@ function ModalCard({
 }
 
 /* ============================================================
-   可点击卡片包装器
+   可点击卡片
    ============================================================ */
 function ClickableCard({
   children,
@@ -88,15 +88,15 @@ function ClickableCard({
   style?: React.CSSProperties;
 }) {
   return (
-    <div
+    <motion.div
       className={`cursor-pointer transition-all duration-200 hover:brightness-110 ${className || ""}`}
       style={{ cursor: "pointer", ...style }}
       onClick={onClick}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
     >
-      <div className="cursor-pointer h-full w-full">
-        {children}
-      </div>
-    </div>
+      {children}
+    </motion.div>
   );
 }
 
@@ -353,17 +353,21 @@ export function SlideLoading() {
               {requiredItems.map((item, i) => {
                 const Icon = item.icon;
                 const isClickable = item.modal !== null;
-                const card = (
+
+                return (
                   <motion.div
                     key={item.name}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + i * 0.1 }}
-                    className="flex items-center gap-4 p-5 rounded-xl"
+                    className={`flex items-center gap-4 p-5 rounded-xl cursor-pointer transition-all duration-200 ${isClickable ? 'hover:brightness-110' : ''}`}
                     style={{
                       background: "#0d0d0d",
                       border: "1px solid #1e1e1e"
                     }}
+                    onClick={isClickable ? () => setModal(item.modal) : undefined}
+                    whileHover={isClickable ? { scale: 1.02 } : {}}
+                    whileTap={isClickable ? { scale: 0.98 } : []}
                   >
                     <div
                       className="p-3 rounded-lg"
@@ -381,19 +385,6 @@ export function SlideLoading() {
                     </div>
                   </motion.div>
                 );
-
-                if (isClickable) {
-                  return (
-                    <ClickableCard
-                      key={item.name}
-                      onClick={() => setModal(item.modal)}
-                    >
-                      {card}
-                    </ClickableCard>
-                  );
-                }
-
-                return card;
               })}
             </div>
           </motion.div>
