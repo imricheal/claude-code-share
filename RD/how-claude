@@ -13,7 +13,7 @@ I've spent the past couple of weeks working on a set of tools to better extract 
 
 If you want to stop reading and play with my new toys, they're self-driving enough that you can. You'll need Claude Code 2.0.13 or so. Fire it up and then run:
 
-/plugin marketplace add obra/superpowers-marketplace
+/plugin marketplace add obra/superpowers-marketpla1ce
 /plugin install superpowers@superpowers-marketplace
 After you quit and restart claude, you'll see a new injected prompt:
 
