@@ -141,14 +141,11 @@ const optionalItems = [
 export function SlideLoading() {
   const [modal, setModal] = useState<string | null>(null);
 
-  const closeModal = () => {
-    // 延迟设置 null，等 exit 动画完成
-    setTimeout(() => setModal(null), 200);
-  };
+  const closeModal = () => setModal(null);
 
   return (
     <>
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {modal === "settings" && (
           <ModalCard
             key="settings"
