@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Brain, BookOpen } from "lucide-react";
+import { Brain, BookOpen, Sparkles } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "演示", icon: Brain },
   { href: "/docs", label: "文档", icon: BookOpen },
+  { href: "/skills", label: "Skills市场", icon: Sparkles },
 ];
 
 export function Navbar() {

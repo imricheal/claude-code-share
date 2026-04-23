@@ -19,9 +19,9 @@ const slides = [
   { component: SlideLoading, title: "加载机制" },
   { component: SlideSuperpowers, title: "Superpowers" },
   { component: SlideMem, title: "Mem 记忆" },
-  { component: SlideDocumentation, title: "文档驱动" },
-  { component: SlideGitNexus, title: "代码血缘" },
-  { component: SlideSkills, title: "AI Skills" },
+  { component: SlideDocumentation, title: "代码血缘" },
+  { component: SlideGitNexus, title: "AI skills" },
+  { component: SlideSkills, title: "使用Tips" },
   { component: SlideSummary, title: "总结" },
 ];
 

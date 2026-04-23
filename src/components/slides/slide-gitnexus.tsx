@@ -12,6 +12,7 @@ import {
   X,
   ArrowRight,
   CheckCircle2,
+  ExternalLink,
 } from "lucide-react";
 
 /* ============================================================
@@ -224,15 +225,30 @@ export function SlideGitNexus() {
         <div className="absolute top-6 right-10 font-mono text-[#222] text-7xl font-bold opacity-10 select-none">$</div>
 
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="relative z-10 mb-4">
+        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="relative z-30">
           <h2 className="text-5xl font-bold mb-2">
             <span className="text-[#ff00ff] text-glow-cyan">AI Skills</span>
             <span className="text-[#555] font-normal"> 推荐</span>
           </h2>
         </motion.div>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-sm font-mono mb-6 leading-relaxed" style={{ color: "#666" }}>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-sm font-mono leading-relaxed" style={{ color: "#666" }}>
           <span style={{ color: "#ff00ff" }}>//</span> 前端开发必备技能推荐，让 AI 辅助开发更高效
         </motion.p>
+
+        {/* 效果对比按钮 */}
+        <motion.a
+          href="https://frontend-design-skills-showcase.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="inline-flex items-center gap-1 w-max mt-2 mb-4 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all hover:brightness-110 z-30 relative cursor-pointer"
+          style={{ background: "linear-gradient(135deg, #ff00ff20, #00fff220)", border: "1px solid #ff00ff50", color: "#ff00ff" }}
+        >
+          <ExternalLink className="w-3 h-3" />
+          查看效果对比
+        </motion.a>
 
         {/* ===== 主内容区 ===== */}
         <div className="relative z-10 flex-1 grid grid-cols-2 gap-4 min-h-0">
